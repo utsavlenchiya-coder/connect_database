@@ -1,0 +1,69 @@
+# Python Dependencies for Backend Integration
+# This file is for Python backend services that might integrate with the frontend
+
+# Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Database
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg2-binary==2.9.9
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# Environment & Configuration
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# HTTP Client
+httpx==0.25.2
+requests==2.31.0
+
+# Data Validation & Serialization
+marshmallow==3.20.1
+jsonschema==4.20.0
+
+# Logging & Monitoring
+structlog==23.2.0
+sentry-sdk[fastapi]==1.38.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+httpx==0.25.2
+
+# Development Tools
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Database Connection Testing
+pytest-postgresql==5.0.0
+factory-boy==3.3.0
+
+# CORS & Middleware
+fastapi-cors==0.0.6
+
+# Background Tasks
+celery==5.3.4
+redis==5.0.1
+
+# File Handling
+python-magic==0.4.27
+pillow==10.1.0
+
+# Date/Time
+python-dateutil==2.8.2
+
+# Encryption
+cryptography==41.0.8
+
+# API Documentation
+fastapi-swagger-ui==0.1.0

@@ -1,0 +1,416 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom animations and styles */
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(209, 213, 219, 0.32);
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+  }
+  
+  .dark .glass-effect {
+    background-color: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  }
+  
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Custom scrollbar - Both Horizontal and Vertical */
+  .custom-scrollbar {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgb(148, 163, 184) rgb(241, 245, 249); /* Firefox */
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border-radius: 5px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgb(148, 163, 184); /* slate-400 */
+    border-radius: 5px;
+    border: 1px solid rgb(226, 232, 240); /* slate-200 */
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgb(100, 116, 139); /* slate-500 */
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-corner {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border-radius: 5px;
+  }
+
+  .dark .custom-scrollbar {
+    scrollbar-color: rgb(71, 85, 105) rgb(15, 23, 42);
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgb(15, 23, 42);
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgb(71, 85, 105);
+    border: 1px solid rgb(30, 41, 59);
+  }
+
+  /* Enhanced table scrollbar - Both Horizontal and Vertical */
+  .table-scrollbar {
+    /* Scrollbars will appear automatically when content overflows */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgb(59, 130, 246) rgb(241, 245, 249); /* Firefox */
+  }
+  
+  .table-scrollbar::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .table-scrollbar::-webkit-scrollbar-track {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border-radius: 6px;
+  }
+  
+  .table-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, rgb(59, 130, 246), rgb(147, 51, 234));
+    border-radius: 6px;
+    border: 2px solid rgb(226, 232, 240); /* slate-200 */
+  }
+  
+  .table-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, rgb(37, 99, 235), rgb(126, 34, 206));
+  }
+  
+  .table-scrollbar::-webkit-scrollbar-corner {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border-radius: 6px;
+  }
+
+  .dark .table-scrollbar {
+    scrollbar-color: rgb(71, 85, 105) rgb(15, 23, 42);
+  }
+
+  .dark .table-scrollbar::-webkit-scrollbar-track {
+    background: rgb(15, 23, 42);
+    border-radius: 6px;
+  }
+
+  .dark .table-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgb(96, 165, 250), rgb(59, 130, 246));
+    border-radius: 6px;
+    border: 2px solid rgb(15, 23, 42);
+  }
+
+  .dark .table-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgb(147, 197, 253), rgb(96, 165, 250));
+  }
+
+  .dark .table-scrollbar::-webkit-scrollbar-corner {
+    background: rgb(15, 23, 42);
+  }
+
+  /* Scroll indicators */
+  .scroll-indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgb(241, 245, 249); /* slate-100 */
+    color: rgb(15, 23, 42); /* slate-900 */
+    padding: 8px 4px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .dark .scroll-indicator {
+    background: rgb(30, 41, 59);
+    color: rgb(226, 232, 240);
+  }
+  
+  .scroll-indicator-left {
+    left: 8px;
+  }
+  
+  .scroll-indicator-right {
+    right: 8px;
+  }
+  
+  .scroll-indicator.hidden {
+    opacity: 0;
+  }
+
+  /* Enhanced table cell improvements */
+  .table-cell-content {
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    word-wrap: normal;
+    word-break: normal;
+    display: block;
+    padding: 4px;
+    border-radius: 4px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  
+  .table-cell-content:hover {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border: 1px solid rgb(59, 130, 246); /* blue-500 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .table-cell-content:hover {
+    background: rgb(30, 41, 59);
+    border: 1px solid rgb(96, 165, 250);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+  }
+
+  /* Responsive table container with proper scrollbars */
+  .responsive-table-container {
+    /* REMOVED width: 100% to allow table to expand horizontally */
+    /* Always show scrollbars when content overflows (horizontal and vertical) */
+    overflow-x: auto;
+    overflow-y: auto;
+    /* Force scrollbars to be visible when content overflows */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgb(59, 130, 246) rgb(241, 245, 249); /* Firefox */
+    max-height: 80vh;
+    border-radius: 12px;
+    border: 1px solid rgb(226, 232, 240); /* slate-200 */
+    background: white; /* white background */
+    position: relative;
+  }
+
+  .dark .responsive-table-container {
+    border-color: rgb(30, 41, 59);
+    background: rgb(15, 23, 42);
+  }
+  
+  /* Webkit scrollbar styling for table container */
+  .responsive-table-container::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .responsive-table-container::-webkit-scrollbar-track {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border-radius: 6px;
+  }
+  
+  .responsive-table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, rgb(59, 130, 246), rgb(147, 51, 234));
+    border-radius: 6px;
+    border: 2px solid rgb(226, 232, 240); /* slate-200 */
+  }
+  
+  .responsive-table-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, rgb(37, 99, 235), rgb(126, 34, 206));
+  }
+  
+  .responsive-table-container::-webkit-scrollbar-corner {
+    background: rgb(241, 245, 249); /* slate-100 */
+    border-radius: 6px;
+  }
+
+  .dark .responsive-table-container {
+    scrollbar-color: rgb(71, 85, 105) rgb(15, 23, 42);
+  }
+
+  .dark .responsive-table-container::-webkit-scrollbar-track {
+    background: rgb(15, 23, 42);
+  }
+
+  .dark .responsive-table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgb(96, 165, 250), rgb(59, 130, 246));
+    border-radius: 6px;
+    border: 2px solid rgb(15, 23, 42);
+  }
+
+  .dark .responsive-table-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgb(147, 197, 253), rgb(96, 165, 250));
+  }
+
+  .dark .responsive-table-container::-webkit-scrollbar-corner {
+    background: rgb(15, 23, 42);
+  }
+
+  /* Enhanced table styling */
+  .enhanced-table {
+    /* REMOVED width: 100% to allow natural expansion with nowrap content */
+    /* Use min-width instead to ensure table takes at least full container width */
+    min-width: 100%;
+    table-layout: auto; /* Auto layout for flexible column widths */
+    border-collapse: collapse;
+    color: rgb(15, 23, 42); /* slate-900 - black text */
+  }
+  
+  /* When content is wider than container, table will naturally expand and trigger horizontal scroll */
+  /* The min-width: max-content is handled automatically by table-layout: auto */
+
+  .enhanced-table th {
+    background: #EAF2FE; /* light blue background */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid rgb(226, 232, 240); /* slate-200 */
+    min-width: 150px;
+    white-space: nowrap;
+    color: rgb(15, 23, 42); /* slate-900 - black text */
+  }
+
+  .dark .enhanced-table th {
+    background: rgb(30, 41, 59);
+    border-bottom-color: rgb(51, 65, 85);
+    color: rgb(226, 232, 240);
+  }
+
+  .enhanced-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgb(226, 232, 240); /* slate-200 */
+    font-size: 0.9rem;
+    vertical-align: top;
+    min-width: 150px;
+    white-space: nowrap;
+    color: rgb(15, 23, 42); /* slate-900 - black text */
+    position: relative;
+  }
+
+  .dark .enhanced-table td {
+    border-bottom-color: rgb(30, 41, 59);
+    color: rgb(226, 232, 240);
+  }
+
+  .enhanced-table tr:hover {
+    background: #EAF2FE; /* light blue hover */
+  }
+
+  .dark .enhanced-table tr:hover {
+    background: rgb(30, 41, 59);
+  }
+
+  /* Column width utilities - removed for full scrollability */
+
+  /* Focus styles */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

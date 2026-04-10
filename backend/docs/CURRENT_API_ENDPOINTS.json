@@ -1,0 +1,211 @@
+{
+  "api_version": "v1",
+  "last_updated": "2025-12-09",
+  "description": "Current API endpoints for Database Connection Validator API",
+  "base_url": "http://localhost:8000",
+  "endpoints": {
+    "connection_module": {
+      "prefix": "/api/v1/connection",
+      "description": "Database connectivity and management - unified endpoints support all database types",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/test",
+          "description": "Test database connection without saving (Unified - supports PostgreSQL, MySQL, SQLite, Neo4j, Elasticsearch)",
+          "parameters": ["request (Form: JSON string of DatabaseConnectionRequest)", "file (Optional[UploadFile] - required for new SQLite connections)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/validate-sqlite-file",
+          "description": "Validate SQLite database file upload format and structure",
+          "parameters": ["file (UploadFile - .db, .sqlite, .sqlite3)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/tables",
+          "description": "Get list of tables from database (Unified - supports all database types with optional SQLite file upload)",
+          "parameters": ["request (Form: JSON string of DatabaseConnectionRequest)", "file (Optional[UploadFile] - required for SQLite)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/schema",
+          "description": "Get schema information for specific table or all tables (Unified - supports all database types). Use table_name='all' to get all schemas",
+          "parameters": ["request (Form: JSON string of DatabaseConnectionRequest)", "table_name (Form: str - table name or 'all')", "file (Optional[UploadFile] - required for SQLite)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/prefetch-schema",
+          "description": "Pre-fetch and cache database schema in background (Unified - supports all database types with optional SQLite file upload)",
+          "parameters": ["request (Form: JSON string of DatabaseConnectionRequest)", "file (Optional[UploadFile] - required for SQLite)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/data",
+          "description": "Get data from table with pagination (Unified - supports all database types with optional SQLite file upload)",
+          "parameters": ["request (Form: JSON string of DatabaseConnectionRequest)", "table_name (Form: str)", "page (Form: int, default=1)", "limit (Form: int, default=10, max=1000)", "file (Optional[UploadFile] - required for SQLite)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/execute-insert-sqlite",
+          "description": "Manual execution of INSERT queries on SQLite with validation. Returns modified database file for download",
+          "parameters": ["file (UploadFile - .db, .sqlite, .sqlite3)", "sql_query (Form: str)", "return_file (Form: bool, default=True)"],
+          "response": "FileResponse or DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/execute-update-sqlite",
+          "description": "Manual execution of UPDATE queries on SQLite with impact analysis. Returns modified database file for download",
+          "parameters": ["file (UploadFile - .db, .sqlite, .sqlite3)", "sql_query (Form: str)", "return_file (Form: bool, default=True)"],
+          "response": "FileResponse or DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/execute-sqlite",
+          "description": "Execute SQL query on SQLite database file (typically SELECT queries). Returns query results with execution time",
+          "parameters": ["file (UploadFile - .db, .sqlite, .sqlite3)", "sql_query (Form: str)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "GET",
+          "path": "/defaults",
+          "description": "Get default database connection parameters for all supported database types",
+          "parameters": [],
+          "response": "DetailedResponse"
+        }
+      ]
+    },
+    "query_generation_module": {
+      "prefix": "/api/v1/query-generation",
+      "description": "AI-powered SQL generation and analysis",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/generate-and-execute",
+          "description": "Generate SQL from natural language and execute on database (PostgreSQL, MySQL, SQLite, Neo4j, Elasticsearch). Includes intent detection, schema fetching, and safety validation",
+          "parameters": ["GenerateAndExecuteRequest (JSON body)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/generate-and-execute-sqlite",
+          "description": "Generate SQL from natural language using LLM and execute on SQLite database file with advanced file handling",
+          "parameters": ["file (UploadFile)", "question (Form: str)", "provider (Form: str - groq/gemini/openai)", "limit (Form: int, default=100)", "model_config (Form: str, optional)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/execute-insert",
+          "description": "Manual execution of INSERT queries (for PostgreSQL, Elasticsearch). Previously blocked queries can be executed after review",
+          "parameters": ["ManualExecuteRequest (JSON body)", "sql_query (QueryParam: str)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/execute-update",
+          "description": "Manual execution of UPDATE queries (for PostgreSQL). Previously blocked queries can be executed after review",
+          "parameters": ["ManualExecuteRequest (JSON body)", "sql_query (QueryParam: str)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/validate-sql",
+          "description": "Validate SQL query syntax, security, schema compliance, and performance issues using NLP-based validation",
+          "parameters": ["QueryValidationRequest (JSON body)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/explain-sql",
+          "description": "Get natural language explanation of SQL query with query components breakdown and complexity analysis",
+          "parameters": ["QueryExplanationRequest (JSON body)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/validate-model-config",
+          "description": "Validate API key and model name without consuming tokens. Validates provider credentials and model availability",
+          "parameters": ["ModelConfigValidationRequest (JSON body)"],
+          "response": "DetailedResponse"
+        },
+        {
+          "method": "POST",
+          "path": "/explain-question",
+          "description": "Explain a question and identify required columns/operations for Elasticsearch query generation. Analyzes user questions before generating queries",
+          "parameters": ["QuestionExplanationRequest (JSON body)"],
+          "response": "DetailedResponse"
+        }
+      ]
+    },
+    "query_executor_module": {
+      "prefix": "/api/v1/query-executor",
+      "description": "SQL query execution with safety checks",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/execute",
+          "description": "Execute SQL query on specified database with safety restrictions. Supports bypass_safety_checks parameter for manual execution",
+          "parameters": ["DatabaseConnectionRequest (JSON body)", "sql_query (QueryParam: str)", "limit (QueryParam: int, default=100, max=1000)", "bypass_safety_checks (QueryParam: bool, default=False)"],
+          "response": "DetailedResponse"
+        }
+      ]
+    },
+    "system_endpoints": {
+      "prefix": "",
+      "description": "System and health check endpoints",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/",
+          "description": "Root endpoint with API information and version",
+          "parameters": [],
+          "response": "JSON"
+        },
+        {
+          "method": "GET",
+          "path": "/health",
+          "description": "Health check endpoint for monitoring with status, version, and environment",
+          "parameters": [],
+          "response": "JSON"
+        }
+      ]
+    }
+  },
+  "total_endpoints": 19,
+  "authentication": "None required (all endpoints are public)",
+  "cors": {
+    "allowed_origins": [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "http://localhost:3001",
+      "http://127.0.0.1:3001",
+      "http://localhost:3002",
+      "http://127.0.0.1:3002",
+      "http://localhost:3003",
+      "http://127.0.0.1:3003",
+      "http://localhost:3004",
+      "http://127.0.0.1:3004"
+    ],
+    "allowed_methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "allowed_headers": ["*"]
+  },
+  "notes": [
+    "All endpoints return DetailedResponse format with success, message, and data fields (except system endpoints)",
+    "File upload endpoints use multipart/form-data",
+    "Query parameters are passed as URL parameters",
+    "Request bodies use application/json format (except file uploads)",
+    "DELETE/UPDATE/INSERT queries are blocked for safety in most endpoints unless explicitly executed via dedicated endpoints",
+    "SQLite endpoints require file upload for database access",
+    "Unified endpoints in connection module handle all database types (PostgreSQL, MySQL, SQLite, Neo4j, Elasticsearch) with optional file upload for SQLite",
+    "Connection module endpoints accept connection parameters as JSON string in Form data for file upload compatibility",
+    "Query executor /execute endpoint supports bypass_safety_checks parameter for manual query execution",
+    "SQLite INSERT/UPDATE endpoints return modified database file for download when return_file=True",
+    "/execute-sqlite endpoint is for SELECT queries on SQLite files (INSERT/UPDATE use dedicated endpoints)",
+    "/explain-question endpoint is specifically designed for Elasticsearch to analyze questions before query generation"
+  ]
+}

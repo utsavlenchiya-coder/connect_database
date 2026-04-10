@@ -1,0 +1,86 @@
+# Database Connection Validator API Requirements
+# Production-ready FastAPI application for validating database connections
+
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Database ORM and Migrations
+sqlalchemy==2.0.23
+alembic==1.13.1
+
+# Database Drivers
+psycopg2-binary==2.9.9  # Kept for rollback safety during asyncpg migration
+asyncpg==0.29.0  # Async PostgreSQL driver
+asyncmy==0.2.9  # Async MySQL driver
+neo4j==5.15.0
+elasticsearch==8.11.1
+# sqlite3 is built-in with Python
+
+# Caching
+redis==5.0.1
+
+# HTTP and Web
+httpx==0.25.2
+python-multipart==0.0.6
+
+# Security and Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+bcrypt==4.1.1
+
+# Email (Optional - for email verification)
+fastapi-mail==1.4.1
+aiosmtplib==2.0.2
+
+# Logging and Monitoring
+structlog==23.2.0
+python-json-logger==2.0.7
+
+# Development and Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+httpx==0.25.2
+pytest-mock==3.12.0
+
+# Code Quality and Formatting
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Environment and Configuration
+python-dotenv==1.0.0
+
+# Utilities
+typing-extensions==4.8.0
+sqlglot==24.0.0  # SQL parser for reliable query validation
+
+# Rate Limiting
+slowapi==0.1.9
+
+# AI/ML APIs
+google-generativeai==0.3.2
+groq==0.4.1
+openai>=1.12.0
+fastapi-pagination==0.11.0
+fastapi-cors==0.0.6
+fastapi-mail==1.4.1
+aiosmtplib==2.0.2
+python-multipart==0.0.6
+bcrypt==4.1.1
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+python-dateutil==2.8.2
+python-magic==0.4.27
+pillow==10.1.0
+requests==2.31.0
+marshmallow==3.20.1
+jsonschema==4.20.0
+
+requests>=2.31.0
+colorama>=0.4.6
